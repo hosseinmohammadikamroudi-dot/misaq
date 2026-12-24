@@ -328,7 +328,20 @@ button {
 
   .main-menu {
     inline-size: 100%;
-    gap: 1.5rem;
+    gap: clamp(0.85rem, 2.4vh, 1.5rem);
+  }
+
+  /* در پنجره‌های باریک/کوتاه (مثل پنل داخلی) عنوان و فاصله‌ها جمع‌وجورتر می‌شوند */
+  .main-menu__title {
+    font-size: clamp(3rem, 10.5vw, 4.5rem);
+  }
+
+  .eyebrow {
+    margin-block-end: 0.65rem;
+  }
+
+  .main-menu__tagline {
+    margin-block-start: 0.65rem;
   }
 
   .menu {

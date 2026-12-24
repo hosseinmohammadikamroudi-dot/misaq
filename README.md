@@ -113,7 +113,7 @@ npm run test:e2e                  # تست دود: بوت، RTL، فونت، Pha
 | تست واحد | Vitest | 5.1.2 |
 | تست E2E | Playwright | 1.66.1 |
 
-**آخرین نتایج (۲۰۲۶-۱۲-۲۴):** `tsc --noEmit` موفق · Vitest: ۳۳/۳۳ سبز · Playwright: ۱/۱ سبز در Firefox 162 · بیلد موفق در ~۱٫۲ ثانیه · حجم `dist/` برابر ۲٫۱۳ MiB (JS: ۴۸۴٫۵۱ kB gzip، CSS: ۲٫۸۴ kB gzip).
+**آخرین نتایج (۲۰۲۶-۱۲-۲۴):** `tsc --noEmit` موفق · Vitest: ۳۳/۳۳ سبز · Playwright: ۱/۱ سبز در Firefox 162 · بیلد موفق در ~۱٫۲ ثانیه · حجم `dist/` برابر ۲٫۱۳ MiB (JS: ۴۸۴٫۵۱ kB gzip، CSS: ۲٫۸۸ kB gzip).
 
 ---
 
