@@ -1,0 +1,347 @@
+/* ---------- پایه ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  block-size: 100%;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--c-charcoal);
+  color: var(--c-bone);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--c-blood);
+  color: var(--c-bone);
+}
+
+/* ---------- چیدمان اپلیکیشن ---------- */
+.app {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.game-host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  background: var(--c-charcoal);
+}
+
+/* بوم توسط Phaser اندازه‌گذاری می‌شود؛ فقط نمایش بلوکی می‌دهیم. */
+.game-host canvas {
+  display: block;
+}
+
+/* سایهٔ سمت راست برای خوانایی متن روی بوم؛ سمت چپ (نشان) آزاد می‌ماند. */
+.app__shade {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-shade);
+  pointer-events: none;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(11, 13, 18, 0.97) 0%,
+      rgba(11, 13, 18, 0.93) 22%,
+      rgba(11, 13, 18, 0.74) 40%,
+      rgba(11, 13, 18, 0.22) 62%,
+      rgba(11, 13, 18, 0) 80%
+    ),
+    radial-gradient(120% 90% at 50% 100%, rgba(11, 13, 18, 0.86) 0%, rgba(11, 13, 18, 0) 55%);
+}
+
+.app__ui {
+  position: relative;
+  z-index: var(--z-ui);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  block-size: 100%;
+  padding-inline: clamp(1.5rem, 7vw, 7.5rem);
+  pointer-events: none;
+}
+
+/* ---------- منوی اصلی ---------- */
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 4vh, 2.75rem);
+  inline-size: min(34rem, 100%);
+  pointer-events: auto;
+}
+
+.main-menu__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 var(--space-3);
+  color: var(--c-teal-bright);
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.eyebrow__line {
+  display: inline-block;
+  inline-size: 2.25rem;
+  block-size: 2px;
+  background: var(--c-blood);
+  flex: none;
+}
+
+.main-menu__title {
+  margin: 0;
+  color: var(--c-bone);
+  font-size: var(--fs-title);
+  font-weight: 900;
+  line-height: 1.1;
+  padding-block-end: 0.06em;
+  text-shadow:
+    0 0 70px rgba(179, 32, 42, 0.38),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.main-menu__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.35rem 0 0;
+  color: var(--c-bone);
+  font-size: var(--fs-subtitle);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.main-menu__subtitle::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  background: var(--c-blood-bright);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.main-menu__tagline {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid rgba(46, 138, 133, 0.65);
+  color: var(--c-bone-muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  max-inline-size: 25rem;
+}
+
+/* ---------- دکمه‌های منو ---------- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  inline-size: min(23.5rem, 100%);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  inline-size: 100%;
+  padding: 0.72rem 1rem;
+  border: 1px solid var(--c-bone-faint);
+  border-radius: var(--radius-md);
+  background: rgba(19, 24, 33, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  text-align: start;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.menu__item:hover {
+  transform: translateX(-0.3rem);
+  border-color: rgba(82, 189, 181, 0.55);
+  background: rgba(26, 33, 44, 0.82);
+}
+
+.menu__item:active {
+  transform: translateX(-0.3rem) scale(0.992);
+}
+
+.menu__item:focus-visible {
+  outline: 2px solid var(--c-teal-bright);
+  outline-offset: 3px;
+}
+
+.menu__item--primary {
+  border-color: rgba(214, 51, 63, 0.62);
+  background: linear-gradient(270deg, rgba(179, 32, 42, 0.94), rgba(137, 22, 31, 0.9));
+  box-shadow: 0 16px 42px -20px rgba(179, 32, 42, 0.85);
+}
+
+.menu__item--primary:hover {
+  border-color: var(--c-blood-bright);
+  background: linear-gradient(270deg, rgba(214, 51, 63, 0.96), rgba(163, 27, 37, 0.94));
+  box-shadow: 0 20px 46px -18px rgba(214, 51, 63, 0.8);
+}
+
+.menu__index {
+  flex: none;
+  min-inline-size: 1.7rem;
+  color: rgba(236, 228, 211, 0.5);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.menu__item--primary .menu__index {
+  color: rgba(236, 228, 211, 0.82);
+}
+
+.menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.menu__label {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.menu__hint {
+  color: var(--c-bone-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.menu__item--primary .menu__hint {
+  color: rgba(236, 228, 211, 0.8);
+}
+
+.main-menu__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(236, 228, 211, 0.46);
+  font-size: var(--fs-tiny);
+  line-height: 1.6;
+}
+
+.main-menu__dot {
+  color: var(--c-blood-bright);
+  font-size: 0.52rem;
+  line-height: 1;
+}
+
+/* ---------- اعلان گذرا ---------- */
+.toast {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset-inline: 0;
+  inset-block-end: 2rem;
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: min(36rem, calc(100vw - 2rem));
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.1rem;
+  border: 1px solid rgba(82, 189, 181, 0.45);
+  border-radius: var(--radius-md);
+  background: rgba(19, 24, 33, 0.95);
+  box-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.85);
+  color: var(--c-bone);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  animation: toast-in var(--dur-base) var(--ease-out);
+}
+
+.toast__mark {
+  color: var(--c-teal-bright);
+  font-size: 0.62rem;
+  line-height: 1;
+  flex: none;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- نمایشگرهای کوچک‌تر ---------- */
+@media (max-width: 860px) {
+  .app__shade {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 13, 18, 0.5) 0%,
+      rgba(11, 13, 18, 0.82) 42%,
+      rgba(11, 13, 18, 0.97) 100%
+    );
+  }
+
+  .app__ui {
+    align-items: flex-end;
+    padding-inline: 1.25rem;
+    padding-block-end: clamp(1.25rem, 4vh, 2.5rem);
+  }
+
+  .main-menu {
+    inline-size: 100%;
+    gap: 1.5rem;
+  }
+
+  .menu {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

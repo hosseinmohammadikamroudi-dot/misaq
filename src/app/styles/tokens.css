@@ -1,0 +1,47 @@
+/* توکن‌های طراحی «میثاق» — مرجع CSS؛ متناظر اعداد در src/core/constants.ts */
+:root {
+  color-scheme: dark;
+
+  /* پالت */
+  --c-charcoal: #0b0d12;
+  --c-charcoal-soft: #131821;
+  --c-charcoal-raised: #1a212c;
+  --c-bone: #ece4d3;
+  --c-bone-muted: rgba(236, 228, 211, 0.68);
+  --c-bone-faint: rgba(236, 228, 211, 0.14);
+  --c-blood: #b3202a;
+  --c-blood-bright: #d6333f;
+  --c-teal: #2e8a85;
+  --c-teal-bright: #52bdb5;
+  --c-amber: #d08a2e;
+
+  /* تایپوگرافی */
+  --font-ui: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --fs-title: clamp(4.5rem, 11vw, 9.25rem);
+  --fs-subtitle: clamp(1.1rem, 1.7vw, 1.45rem);
+  --fs-body: 1rem;
+  --fs-small: 0.82rem;
+  --fs-tiny: 0.76rem;
+
+  /* شکل و فاصله */
+  --radius-sm: 0.45rem;
+  --radius-md: 0.65rem;
+  --radius-lg: 1rem;
+  --space-1: 0.35rem;
+  --space-2: 0.65rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.25rem;
+
+  /* حرکت */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+
+  /* لایه‌ها */
+  --z-canvas: 0;
+  --z-shade: 1;
+  --z-ui: 2;
+  --z-toast: 10;
+}
