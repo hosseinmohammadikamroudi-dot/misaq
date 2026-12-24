@@ -8,10 +8,17 @@
  */
 
 export const SAVE_KEY = 'misaq.save';
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export const MISSION_RATINGS = ['silent', 'clean', 'bloody'] as const;
 export type MissionRating = (typeof MISSION_RATINGS)[number];
+
+/** چک‌پوینت ذخیره‌شده (فقط پس از برداشتن دفتر کل معتبر است). */
+export interface SaveCheckpoint {
+  missionId: string;
+  evidenceTaken: true;
+  targetDone: boolean;
+}
 
 export interface PlayerProfile {
   /** نام رمزی مأمور فعال؛ null یعنی هنوز مأموری انتخاب نشده است. */
@@ -24,6 +31,8 @@ export interface PlayerProfile {
   /** ردهٔ پرونده‌های باز‌شده در فهرست ۹ نفره. */
   unlockedDossiers: number[];
   completedMissions: Record<string, MissionRating>;
+  /** تنها چک‌پوینت فعال بازی (یا null). */
+  checkpoint: SaveCheckpoint | null;
 }
 
 export interface SaveData {
@@ -63,6 +72,7 @@ export function createSave(now: Date = new Date()): SaveData {
       fallenOperatives: [],
       unlockedDossiers: [9],
       completedMissions: {},
+      checkpoint: null,
     },
   };
 }
@@ -91,6 +101,16 @@ function isValidCompletedMissions(value: unknown): value is Record<string, Missi
   return isRecord(value) && Object.values(value).every(isMissionRating);
 }
 
+function isValidCheckpoint(value: unknown): value is SaveCheckpoint {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.missionId === 'string' &&
+    value.missionId.length > 0 &&
+    value.evidenceTaken === true &&
+    typeof value.targetDone === 'boolean'
+  );
+}
+
 function isValidProfile(value: unknown): value is PlayerProfile {
   if (!isRecord(value)) return false;
   return (
@@ -100,7 +120,8 @@ function isValidProfile(value: unknown): value is PlayerProfile {
     isNonNegativeNumber(value.heat) &&
     isStringArray(value.fallenOperatives) &&
     isDossierArray(value.unlockedDossiers) &&
-    isValidCompletedMissions(value.completedMissions)
+    isValidCompletedMissions(value.completedMissions) &&
+    (value.checkpoint === null || isValidCheckpoint(value.checkpoint))
   );
 }
 
@@ -117,10 +138,21 @@ export function isValidSaveData(value: unknown): value is SaveData {
 
 /**
  * تبدیل دادهٔ خام (هر نسخه‌ای) به نسخهٔ جاری.
- * در فاز ۰ فقط نسخهٔ ۱ پذیرفته می‌شود؛ نسخه‌های بالاتر/ناشناخته null می‌دهند.
+ * - نسخهٔ ۱ (فاز ۰): افزودن `profile.checkpoint = null` و حفظ همهٔ فیلدها.
+ * - نسخهٔ جاری: اعتبارسنجی کامل؛ نسخه‌های بالاتر/ناشناخته null می‌دهند.
  */
 export function migrateSave(raw: unknown): SaveData | null {
   if (!isRecord(raw)) return null;
+  if (raw.version === 1) {
+    const profile = raw.profile;
+    if (!isRecord(profile)) return null;
+    const migrated: Record<string, unknown> = {
+      ...raw,
+      version: SAVE_VERSION,
+      profile: { ...profile, checkpoint: null },
+    };
+    return isValidSaveData(migrated) ? migrated : null;
+  }
   if (raw.version !== SAVE_VERSION) return null;
   return isValidSaveData(raw) ? raw : null;
 }
@@ -161,6 +193,7 @@ export function writeSave(
       fallenOperatives: [...save.profile.fallenOperatives],
       unlockedDossiers: [...save.profile.unlockedDossiers],
       completedMissions: { ...save.profile.completedMissions },
+      checkpoint: save.profile.checkpoint ? { ...save.profile.checkpoint } : null,
     },
   };
   try {

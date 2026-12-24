@@ -44,7 +44,7 @@ test.describe('اسکلت فاز ۰', () => {
     const rawSave = await page.evaluate(() => window.localStorage.getItem('misaq.save'));
     expect(rawSave).toBeTruthy();
     const save = JSON.parse(rawSave ?? '{}') as { version?: number; profile?: { unlockedDossiers?: number[] } };
-    expect(save.version).toBe(1);
+    expect(save.version).toBe(2);
     expect(save.profile?.unlockedDossiers).toEqual([9]);
 
     // تعامل منو: پیام «به‌زودی» نمایش داده می‌شود

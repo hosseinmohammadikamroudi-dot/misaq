@@ -1,0 +1,232 @@
+{
+  "id": "baran-bandar",
+  "title": "باران بندر",
+  "rank": 9,
+  "rankLabel": "ردهٔ ۹ — ذیل فهرست",
+  "targetName": "حسابدار",
+  "summary": "انبار ترانزیت شمارهٔ ۴، بندرعباس، شب بارانی. حسابدار کل شورا آن‌جاست. دفتر کل روی میز دفتر سرپرست است.",
+  "width": 24,
+  "height": 16,
+  "tiles": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~",
+    "#......................~",
+    "#......####.#####....C.~",
+    "#......#....#...#......~",
+    "#......#....D...#......~",
+    "#..C........#####......~",
+    "#..C...#........#......~",
+    "#......#........#......~",
+    "#.....C##########......~",
+    "#...CC.................~",
+    "#...C.C......C...C.....~",
+    "#........C.............~",
+    "#..C.C......C......C...~",
+    "#....C.................~",
+    "#.........C..........C.~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "entry": {
+    "col": 1,
+    "row": 14
+  },
+  "extraction": {
+    "col": 1,
+    "row": 13,
+    "label": "حصار ساحلی"
+  },
+  "extractionZone": {
+    "colMin": 0,
+    "colMax": 2,
+    "rowMin": 12,
+    "rowMax": 15
+  },
+  "doors": [
+    {
+      "id": "office",
+      "col": 12,
+      "row": 4,
+      "label": "درِ کارتی دفتر"
+    }
+  ],
+  "hideSpots": [
+    {
+      "id": "container-warehouse",
+      "col": 12,
+      "row": 7,
+      "label": "کانتینر کنار انبار"
+    },
+    {
+      "id": "container-dock",
+      "col": 19,
+      "row": 12,
+      "label": "کانتینر اسکله"
+    }
+  ],
+  "interactables": [
+    {
+      "id": "card",
+      "type": "card",
+      "col": 10,
+      "row": 3,
+      "label": "کارت دفتر",
+      "duration": 1.0,
+      "range": 1.3
+    },
+    {
+      "id": "evidence",
+      "type": "evidence",
+      "col": 13,
+      "row": 3,
+      "label": "دفتر کل",
+      "duration": 2.0,
+      "range": 1.3
+    },
+    {
+      "id": "fusebox-camera",
+      "type": "fusebox-camera",
+      "col": 17,
+      "row": 2,
+      "label": "جعبهٔ فیوز دوربین",
+      "duration": 2.0,
+      "range": 1.3
+    },
+    {
+      "id": "fusebox-lights",
+      "type": "fusebox-lights",
+      "col": 20,
+      "row": 9,
+      "label": "فیوز چراغ‌های اسکله",
+      "duration": 2.0,
+      "range": 1.3
+    }
+  ],
+  "guards": [
+    {
+      "id": "guard-dock",
+      "name": "نگهبان اسکله",
+      "waypoints": [
+        {
+          "col": 17,
+          "row": 11,
+          "wait": 2
+        },
+        {
+          "col": 21,
+          "row": 11,
+          "wait": 2
+        },
+        {
+          "col": 21,
+          "row": 13,
+          "wait": 2
+        },
+        {
+          "col": 17,
+          "row": 13,
+          "wait": 2
+        }
+      ]
+    },
+    {
+      "id": "guard-warehouse",
+      "name": "نگهبان انبار",
+      "waypoints": [
+        {
+          "col": 9,
+          "row": 3,
+          "wait": 0
+        },
+        {
+          "col": 11,
+          "row": 3,
+          "wait": 1.5
+        },
+        {
+          "col": 11,
+          "row": 6,
+          "wait": 0
+        },
+        {
+          "col": 15,
+          "row": 6,
+          "wait": 1.5
+        },
+        {
+          "col": 15,
+          "row": 7,
+          "wait": 0
+        },
+        {
+          "col": 9,
+          "row": 7,
+          "wait": 0
+        }
+      ]
+    },
+    {
+      "id": "guard-gate",
+      "name": "نگهبان دروازه",
+      "waypoints": [
+        {
+          "col": 20,
+          "row": 3,
+          "wait": 10,
+          "facing": 180
+        },
+        {
+          "col": 18,
+          "row": 2,
+          "wait": 0
+        }
+      ]
+    }
+  ],
+  "accountant": {
+    "id": "accountant",
+    "name": "حسابدار",
+    "waypoints": [
+      {
+        "col": 14,
+        "row": 3,
+        "wait": 6,
+        "facing": 0
+      }
+    ]
+  },
+  "camera": {
+    "id": "camera",
+    "col": 18,
+    "row": 1,
+    "baseAngle": 180,
+    "swingAngle": 25,
+    "period": 7
+  },
+  "lightZones": {
+    "darkRects": [
+      {
+        "colMin": 0,
+        "colMax": 2,
+        "rowMin": 5,
+        "rowMax": 15
+      },
+      {
+        "colMin": 3,
+        "colMax": 6,
+        "rowMin": 5,
+        "rowMax": 13
+      },
+      {
+        "colMin": 7,
+        "colMax": 14,
+        "rowMin": 9,
+        "rowMax": 15
+      }
+    ],
+    "dockRect": {
+      "colMin": 15,
+      "colMax": 22,
+      "rowMin": 9,
+      "rowMax": 14
+    }
+  }
+}

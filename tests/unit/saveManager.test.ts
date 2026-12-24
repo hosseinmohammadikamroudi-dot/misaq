@@ -44,10 +44,11 @@ describe('saveManager: ساخت ذخیره', () => {
       fallenOperatives: [],
       unlockedDossiers: [9],
       completedMissions: {},
+      checkpoint: null,
     });
   });
 
-  it('نسخهٔ ۱ تنها ردهٔ ۹ (ذیل فهرست) را باز دارد', () => {
+  it('تنها ردهٔ ۹ (ذیل فهرست) در آغاز باز است', () => {
     expect(createSave(T0).profile.unlockedDossiers).toEqual([9]);
   });
 });
@@ -159,6 +160,71 @@ describe('saveManager: دادهٔ خراب و نسخه‌ها', () => {
 
   it('نسخهٔ درست از migrateSave عبور می‌کند', () => {
     expect(migrateSave(createSave(T0))).not.toBeNull();
+  });
+
+  it('چک‌پوینت معتبر ذخیره و بازخوانی می‌شود', () => {
+    const storage = new MemoryStorage();
+    const save = createSave(T0);
+    save.profile.checkpoint = { missionId: 'baran-bandar', evidenceTaken: true, targetDone: false };
+    const written = writeSave(save, storage, SAVE_KEY, T1);
+    written.profile.checkpoint!.targetDone = true; // تغییر پس از نوشتن روی ذخیره اثر ندارد
+    expect(loadSave(storage)?.profile.checkpoint).toEqual({
+      missionId: 'baran-bandar',
+      evidenceTaken: true,
+      targetDone: false,
+    });
+  });
+
+  it('چک‌پوینت نامعتبر رد می‌شود (بدون evidenceTaken یا نوع نادرست)', () => {
+    const bad = createSave(T0) as unknown as { profile: { checkpoint: unknown } };
+    bad.profile.checkpoint = { missionId: 'baran-bandar', evidenceTaken: false, targetDone: false };
+    expect(migrateSave(bad)).toBeNull();
+    bad.profile.checkpoint = { missionId: '', evidenceTaken: true, targetDone: true };
+    expect(migrateSave(bad)).toBeNull();
+    bad.profile.checkpoint = 'broken';
+    expect(migrateSave(bad)).toBeNull();
+  });
+});
+
+describe('saveManager: مهاجرت ۱→۲', () => {
+  const v1Save = {
+    version: 1,
+    createdAt: T0.toISOString(),
+    updatedAt: T0.toISOString(),
+    profile: {
+      callsign: 'کاوه',
+      credits: 320,
+      intel: 2,
+      heat: 8,
+      fallenOperatives: ['پرستو'],
+      unlockedDossiers: [9],
+      completedMissions: { 'baran-bandar': 'clean' },
+    },
+  };
+
+  it('ذخیرهٔ نسخهٔ ۱ با حفظ همهٔ فیلدها به نسخهٔ ۲ ارتقا می‌یابد و checkpoint: null می‌گیرد', () => {
+    const migrated = migrateSave(v1Save);
+    expect(migrated).not.toBeNull();
+    expect(migrated?.version).toBe(2);
+    expect(migrated?.profile).toEqual({ ...v1Save.profile, checkpoint: null });
+    expect(migrated?.createdAt).toBe(T0.toISOString());
+  });
+
+  it('بارگذاری ذخیرهٔ قدیمی از حافظه و ensureSave آن را بدون از دست رفتن داده برمی‌گرداند', () => {
+    const storage = new MemoryStorage();
+    storage.setItem(SAVE_KEY, JSON.stringify(v1Save));
+    const loaded = loadSave(storage);
+    expect(loaded?.profile.credits).toBe(320);
+    expect(loaded?.profile.checkpoint).toBeNull();
+    const ensured = ensureSave(storage, SAVE_KEY, T1);
+    expect(ensured.profile.callsign).toBe('کاوه');
+    expect(ensured.profile.fallenOperatives).toEqual(['پرستو']);
+  });
+
+  it('نسخهٔ ۱ خراب مهاجرت نمی‌شود', () => {
+    const broken = { ...v1Save, profile: { ...v1Save.profile, credits: -1 } };
+    expect(migrateSave(broken)).toBeNull();
+    expect(migrateSave({ ...v1Save, profile: null })).toBeNull();
   });
 });
 

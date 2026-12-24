@@ -1,0 +1,88 @@
+{
+  "player": {
+    "walkSpeed": 2.4,
+    "crouchSpeed": 1.4,
+    "noiseWalk": 2.5,
+    "noiseCrouch": 1.0,
+    "noiseStepInterval": 0.5,
+    "crouchVisibility": 0.8,
+    "standVisibility": 1.0,
+    "takedownTime": 1.2,
+    "takedownRange": 1.2,
+    "executeTime": 2.5,
+    "executeRange": 1.2,
+    "evidenceTime": 2.0,
+    "extractTime": 2.0,
+    "hideBodyTime": 1.5,
+    "fuseboxTime": 2.0,
+    "cardTime": 1.0,
+    "interactRange": 1.3,
+    "noisemakerCount": 2,
+    "noisemakerRange": 5,
+    "noisemakerFuse": 0.6,
+    "noisemakerNoise": 6
+  },
+  "vision": {
+    "fov": 70,
+    "range": 7,
+    "baseDetectTime": 1.4,
+    "suspiciousThreshold": 0.35,
+    "detectThreshold": 1.0,
+    "attentionDecay": 0.5,
+    "nearSenseRadius": 1.6
+  },
+  "guard": {
+    "patrolSpeed": 1.8,
+    "suspiciousExitDelay": 2.0,
+    "suspiciousToInvestigateDelay": 1.0,
+    "investigateSpeed": 2.2,
+    "investigateLookTime": 3.0,
+    "searchSpeed": 2.6,
+    "searchDuration": 8.0,
+    "chaseSpeed": 3.0,
+    "loseTime": 3.0,
+    "catchRange": 1.0,
+    "bodySpotRange": 1.8,
+    "bodySpotDelay": 1.0,
+    "alarmDuration": 15.0,
+    "alarmNearCount": 2
+  },
+  "camera": {
+    "fov": 46,
+    "range": 8,
+    "fillTime": 1.5,
+    "swingAngle": 25,
+    "period": 7.0
+  },
+  "target": {
+    "fov": 100,
+    "range": 4.0,
+    "nearRange": 1.2,
+    "speed": 1.2
+  },
+  "noise": {
+    "wallAttenuation": 0.4,
+    "maxBranches": 2
+  },
+  "light": {
+    "lit": 1.0,
+    "shade": 0.7,
+    "dockLit": 1.0,
+    "dockDark": 0.75
+  },
+  "evaluation": {
+    "silentMult": 1.5,
+    "cleanMult": 1.0,
+    "bloodyMult": 0.7,
+    "baseReward": 250,
+    "evidenceCredits": 100,
+    "evidenceIntel": 1,
+    "repeatFactor": 0.5
+  },
+  "heat": {
+    "silent": 0,
+    "clean": 4,
+    "bloody": 12,
+    "max": 100
+  }
+}
