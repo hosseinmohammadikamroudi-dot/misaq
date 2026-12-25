@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { PALETTE } from '../../core/constants';
+import type { MissionStartPayload } from '../../sim/types';
 import { appEvents } from '../../core/eventBus';
 import { gridToIso, isoDiamond, isoDiamondAt } from '../../sim/iso';
 import type { Point } from '../../sim/iso';
@@ -25,6 +26,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.scale.refresh();
     this.reduceMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
@@ -34,9 +36,9 @@ export class BootScene extends Phaser.Scene {
     this.emblem = this.add.graphics();
 
     this.scale.on(Phaser.Scale.Events.RESIZE, this.handleResize, this);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.scale.off(Phaser.Scale.Events.RESIZE, this.handleResize, this);
-    });
+    appEvents.on('mission:start', this.handleMissionStart);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.cleanup);
+    this.events.once(Phaser.Scenes.Events.DESTROY, this.cleanup);
 
     this.redraw();
 
@@ -50,6 +52,18 @@ export class BootScene extends Phaser.Scene {
     if (!this.emblem || this.reduceMotion) return;
     this.emblem.setAlpha(0.66 + 0.34 * Math.sin(time / 1400));
   }
+
+  private readonly cleanup = (): void => {
+    this.events.off(Phaser.Scenes.Events.SHUTDOWN, this.cleanup);
+    this.events.off(Phaser.Scenes.Events.DESTROY, this.cleanup);
+    this.scale?.off(Phaser.Scale.Events.RESIZE, this.handleResize, this);
+    appEvents.off('mission:start', this.handleMissionStart);
+  };
+
+  private readonly handleMissionStart = (payload: MissionStartPayload): void => {
+    if (!this.sys?.game) return;
+    if (this.scene.isActive()) this.scene.start('Mission', payload);
+  };
 
   private handleResize(): void {
     this.redraw();

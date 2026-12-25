@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import { BootScene } from './scenes/BootScene';
+import { MissionScene } from './scenes/MissionScene';
 
 /**
  * ساخت نمونهٔ Phaser با اندازهٔ کامل ظرف والد.
- * در فاز ۰ فقط صحنهٔ پس‌زمینه اجرا می‌شود؛ ورودی و صدا خاموش‌اند.
+ * Boot پس‌زمینهٔ منو/هاب/نتیجه است و با `mission:start` به MissionScene می‌رود.
  */
 export function createGame(parent: HTMLElement): Phaser.Game {
   const width = Math.max(parent.clientWidth, 1);
@@ -17,7 +18,7 @@ export function createGame(parent: HTMLElement): Phaser.Game {
     backgroundColor: '#0b0d12',
     banner: false,
     audio: { noAudio: true },
-    input: false,
+    input: { keyboard: true, mouse: true },
     scale: {
       mode: Phaser.Scale.RESIZE,
       autoCenter: Phaser.Scale.NO_CENTER,
@@ -29,6 +30,6 @@ export function createGame(parent: HTMLElement): Phaser.Game {
       antialias: true,
       pixelArt: false,
     },
-    scene: [BootScene],
+    scene: [BootScene, MissionScene],
   });
 }
