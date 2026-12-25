@@ -5,6 +5,13 @@ const BASE_URL = 'http://127.0.0.1:5173';
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
+  // بارگذاری کامل بوم Phaser با WebGL نرم‌افزاری در فایرفاکس سنگین است (نخستین تست سرد تا ~۸۰ ثانیه)؛
+  // مهلت ۱۲۰ ثانیه‌ای از کندی محیط تست جلوگیری می‌کند، نه از انتظار بی‌مورد.
+  timeout: 120_000,
+  expect: { timeout: 10_000 },
+  // یک کارگر: با چند بوم WebGL نرم‌افزاری هم‌زمان، نرخ فریم افت می‌کند و گام شبیه‌سازی
+  // (سقف ۵۰ میلی‌ثانیه در هر فریم) از ساعت دیواری عقب می‌ماند و تست‌ها بی‌دلیل کند می‌شوند.
+  workers: 1,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],

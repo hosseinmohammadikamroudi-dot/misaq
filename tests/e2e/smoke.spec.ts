@@ -1,14 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { collectRuntimeErrors } from './helpers';
 
-test.describe('اسکلت فاز ۰', () => {
-  test('صفحهٔ فارسی راست‌به‌چپ، منوی اصلی، بوم Phaser، فونت و ذخیرهٔ محلی بالا می‌آیند', async ({
+test.describe('اسکلت فاز ۰/۱', () => {
+  test('E2E-00 — صفحهٔ فارسی راست‌به‌چپ، منو، بوت Phaser، فونت، ذخیرهٔ نسخهٔ ۲، راهنما و resize', async ({
     page,
   }) => {
-    const runtimeErrors: string[] = [];
-    page.on('pageerror', (error) => runtimeErrors.push(`pageerror: ${error.message}`));
-    page.on('console', (message) => {
-      if (message.type() === 'error') runtimeErrors.push(`console: ${message.text()}`);
-    });
+    const runtimeErrors = collectRuntimeErrors(page);
 
     await page.goto('/');
 
@@ -19,7 +16,7 @@ test.describe('اسکلت فاز ۰', () => {
 
     // منوی اصلی
     await expect(page.getByRole('heading', { level: 1, name: 'میثاق' })).toBeVisible();
-    await expect(page.getByText('فهرست صدر تا ذیل')).toBeVisible();
+    await expect(page.getByText('فهرست صدر تا ذیل').first()).toBeVisible();
     await expect(page.getByTestId('menu-start')).toBeVisible();
     await expect(page.getByTestId('menu-guide')).toBeVisible();
     await expect(page.getByTestId('menu-settings')).toBeVisible();
@@ -40,16 +37,30 @@ test.describe('اسکلت فاز ۰', () => {
     });
     expect(fontLoaded).toBe(true);
 
-    // ذخیرهٔ محلی در نخستین اجرا ساخته می‌شود
+    // ذخیرهٔ محلی در نخستین اجرا با نسخهٔ ۲ و چک‌پوینت خالی ساخته می‌شود
     const rawSave = await page.evaluate(() => window.localStorage.getItem('misaq.save'));
     expect(rawSave).toBeTruthy();
-    const save = JSON.parse(rawSave ?? '{}') as { version?: number; profile?: { unlockedDossiers?: number[] } };
+    const save = JSON.parse(rawSave ?? '{}') as {
+      version?: number;
+      profile?: {
+        unlockedDossiers?: number[];
+        checkpoint?: unknown;
+        callsign?: string;
+      };
+    };
     expect(save.version).toBe(2);
     expect(save.profile?.unlockedDossiers).toEqual([9]);
+    expect(save.profile?.checkpoint).toBeNull();
+    expect(save.profile?.callsign).toBe('کاوه');
 
-    // تعامل منو: پیام «به‌زودی» نمایش داده می‌شود
+    // راهنما به‌صورت مودال دسترسی‌پذیر باز و بسته می‌شود
     await page.getByTestId('menu-guide').click();
-    await expect(page.getByTestId('toast')).toContainText('فاز ۱');
+    const guide = page.getByTestId('guide-modal');
+    await expect(guide).toBeVisible();
+    await expect(guide).toHaveAttribute('role', 'dialog');
+    await expect(guide).toContainText('راهنمای عملیات');
+    await page.getByTestId('modal-close').click();
+    await expect(guide).toBeHidden();
 
     // تغییر اندازهٔ پنجره نباید خطا بدهد و بوم باید هم‌اندازه بماند
     await page.setViewportSize({ width: 1024, height: 700 });
