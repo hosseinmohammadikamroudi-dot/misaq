@@ -3,8 +3,8 @@
 export const GAME_NAME_FA = 'میثاق';
 export const GAME_SUBTITLE_FA = 'فهرست صدر تا ذیل';
 export const GAME_TAGLINE_FA = 'ما باشیم یا نباشیم، میثاق می‌ماند.';
-export const APP_VERSION = '0.0.1';
-export const PHASE_LABEL_FA = 'فاز ۰ — بنیان‌گذاری';
+export const APP_VERSION = '0.1.0';
+export const PHASE_LABEL_FA = 'فاز ۱ — پروتوتایپ «باران بندر»';
 
 /** پالت پایه؛ مقادیر CSS متناظر در `src/app/styles/tokens.css` نگهداری می‌شوند. */
 export const PALETTE = {

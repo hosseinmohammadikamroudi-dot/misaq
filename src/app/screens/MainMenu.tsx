@@ -1,4 +1,3 @@
-import { appEvents } from '../../core/eventBus';
 import {
   APP_VERSION,
   GAME_NAME_FA,
@@ -6,9 +5,11 @@ import {
   GAME_TAGLINE_FA,
   PHASE_LABEL_FA,
 } from '../../core/constants';
+import { useAppStore } from '../../core/appStore';
+import { fa } from '../format';
 
 interface MenuItem {
-  id: string;
+  id: 'start' | 'guide' | 'settings';
   index: string;
   label: string;
   hint: string;
@@ -17,22 +18,18 @@ interface MenuItem {
 
 const MENU_ITEMS: MenuItem[] = [
   { id: 'start', index: '۰۱', label: 'شروع عملیات', hint: 'ورود به تختهٔ فهرست', primary: true },
-  { id: 'guide', index: '۰۲', label: 'راهنما', hint: 'آشنایی با کنترل‌ها و قواعد' },
-  { id: 'settings', index: '۰۳', label: 'تنظیمات', hint: 'صدا، تصویر و دسترسی‌پذیری' },
+  { id: 'guide', index: '۰۲', label: 'راهنما', hint: 'کنترل‌ها، دید، صدا و قواعد' },
+  { id: 'settings', index: '۰۳', label: 'تنظیمات', hint: 'صدا و ذخیرهٔ محلی' },
 ];
 
-const NOTICES: Record<string, string> = {
-  start: 'شروع عملیات در فاز ۱ (پروتوتایپ «باران بندر») فعال می‌شود.',
-  guide: 'راهنمای بازی در فاز ۱ آماده می‌شود.',
-  settings: 'تنظیمات در فاز ۱ فعال می‌شود.',
-};
-
-/** صفحهٔ آغازین فاز ۰: هویت بصری، منوی موقت و پیام «به‌زودی». */
+/** صفحهٔ آغازین: هویت بصری، منوی اصلی و دسترسی به راهنما/تنظیمات. */
 export function MainMenu() {
-  const handleSelect = (id: string): void => {
-    appEvents.emit('app:notice', {
-      message: NOTICES[id] ?? 'این بخش هنوز فعال نشده است.',
-    });
+  const openHub = useAppStore((state) => state.openHub);
+  const openModal = useAppStore((state) => state.openModal);
+
+  const handleSelect = (id: MenuItem['id']): void => {
+    if (id === 'start') openHub();
+    else openModal(id);
   };
 
   return (
@@ -40,7 +37,7 @@ export function MainMenu() {
       <header className="main-menu__header">
         <p className="eyebrow">
           <span className="eyebrow__line" aria-hidden="true" />
-          سلول شعلهٔ ۷ — پیش‌نمایش فنی
+          سلول شعلهٔ ۷ — فهرست صدر تا ذیل
         </p>
         <h1 className="main-menu__title">{GAME_NAME_FA}</h1>
         <p className="main-menu__subtitle">{GAME_SUBTITLE_FA}</p>
@@ -72,7 +69,7 @@ export function MainMenu() {
         <span className="main-menu__dot" aria-hidden="true">
           ◆
         </span>
-        <span>نسخهٔ {APP_VERSION}</span>
+        <span>نسخهٔ {fa(APP_VERSION)}</span>
       </footer>
     </main>
   );
